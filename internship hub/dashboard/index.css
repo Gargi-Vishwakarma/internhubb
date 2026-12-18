@@ -1,0 +1,27 @@
+.wrapper{
+    display:flex;
+	height: 1000px;
+	width: fit-content;
+}
+.wrapper1 a{
+	display:block;
+	margin:10px;
+	margin-bottom:30px;
+	text-decoration: none;
+	color:rgb(3, 87, 77);
+}
+.wrapper1{
+	box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+	height: 400px;
+	width: 150px;
+	padding-left: 40px;
+	padding-top: 40px;
+	padding-right: 40px;
+	font-size: 20px;
+	background-color: rgb(207, 241, 248);
+}
+.wrapper2 iframe{
+	height: 1000px;
+	width: 1000px;
+	border:none;
+}

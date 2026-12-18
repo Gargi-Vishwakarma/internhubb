@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>MyLogin</title>
+	<link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+	
+    <div class="wrapper">
+		<div class="page-title">Login</div>
+		<div class="card">
+			<h2>User Login</h2>
+			<div>
+                <label>Email Address</label>
+				<input type="text" id="emailaddress" placeholder="Enter your email address">
+
+				<label>Password</label>
+				<input type="password" id="password" placeholder="Enter your password">
+				</label>
+
+				<button onclick="userLogin()" class="btn">Login</button>
+				<p id="message"></p>
+			</div>
+		</div>
+	</div>
+    <script>
+		function userLogin(){
+			
+			const enteredEmail = document.getElementById('emailaddress').value;
+			const enteredPassword = document.getElementById('password').value;
+
+			const savedEmail = localStorage.getItem("userEmail");
+			const savedPassword = localStorage.getItem("userPassword");
+            const msg = document.getElementById('message');
+
+			if(enteredEmail===savedEmail && enteredPassword===savedPassword){
+				msg.innerText= "Login Succesfully!";
+				msg.style.color= "green";
+
+				localStorage.setItem("isloggedin","true");
+
+				setTimeout
+				(function() {window.location.href = "home.html";}  ,1000)
+			}
+
+			else{
+				msg.innerText = " login  failed";
+                msg.style.color="red";
+			}
+		}
+	</script>
+</body>
+</html>

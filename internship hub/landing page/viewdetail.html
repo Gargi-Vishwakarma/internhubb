@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Internship Details</title>
+	<link rel="stylesheet" href="home.css">
+	<style>
+		body { background-color: #f8f9fa; font-family: Arial, sans-serif; }
+		.detail-container {
+			max-width: 800px;
+			margin: 30px auto;
+			background: #fff;
+			padding: 30px;
+			border-radius: 10px;
+			border: 1px solid #e0e0e0;
+			box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+		}
+		.back-link { text-decoration: none; color: #008bdc; font-weight: bold; display: inline-block; margin-bottom: 15px; }
+		.role-title { font-size: 24px; color: #333; margin: 0; }
+		.company-name { font-size: 16px; color: #666; margin-top: 5px; font-weight: bold; }
+		.meta-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+			gap: 15px;
+			background: #f9fbfd;
+			padding: 15px;
+			border-radius: 8px;
+			margin: 20px 0;
+			border: 1px solid #eef2f5;
+		}
+		.meta-item span { display: block; font-size: 12px; color: #888; text-transform: uppercase; }
+		.meta-item strong { font-size: 15px; color: #333; margin-top: 4px; display: block; }
+		.section-heading { font-size: 17px; color: #222; margin-top: 25px; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+		.desc-text { line-height: 1.6; color: #444; white-space: pre-line; }
+		.skill-badge {
+			display: inline-block;
+			background: #eef6fc;
+			color: #008bdc;
+			padding: 6px 14px;
+			border-radius: 20px;
+			font-size: 13px;
+			margin: 4px 6px 4px 0;
+			font-weight: 500;
+		}
+		.apply-section { text-align: center; margin-top: 30px; }
+		.apply-now-btn {
+			background-color: #008bdc;
+			color: white;
+			border: none;
+			padding: 12px 35px;
+			font-size: 16px;
+			border-radius: 6px;
+			cursor: pointer;
+			font-weight: bold;
+		}
+		.apply-now-btn:hover { background-color: #0073b7; }
+	</style>
+</head>
+<body>
+
+	<div class="detail-container">
+		<a href="home.html" class="back-link">← Back to Internships</a>
+		
+		<h1 class="role-title" id="dRole">Role Title</h1>
+		<div class="company-name" id="dCompany">Company Name</div>
+
+		<!-- Internshala jaisa 4-column summary box -->
+		<div class="meta-grid">
+			<div class="meta-item">
+				<span>Location</span>
+				<strong id="dLocation"></strong>
+			</div>
+			<div class="meta-item">
+				<span>Duration</span>
+				<strong id="dDuration"></strong>
+			</div>
+			<div class="meta-item">
+				<span>Stipend</span>
+				<strong id="dStipend"></strong>
+			</div>
+			<div class="meta-item">
+				<span>Category</span>
+				<strong id="dCategory"></strong>
+			</div>
+		</div>
+
+		<h3 class="section-heading">About the Internship</h3>
+		<p class="desc-text" id="dDesc">Loading details...</p>
+
+		<h3 class="section-heading">Skills Required</h3>
+		<div id="dSkills"></div>
+
+		<h3 class="section-heading">Perks</h3>
+		<div id="dPerks"></div>
+
+		<h3 class="section-heading">Number of Openings</h3>
+		<p class="desc-text" id="dOpenings"></p>
+
+		<div class="apply-section">
+			<button class="apply-now-btn" id="dApplyBtn">Apply Now</button>
+		</div>
+	</div>
+
+	<script>
+		// Landing page se bheji gayi internship details nikalein
+		let job = JSON.parse(localStorage.getItem('viewJobDetail'));
+
+		if (job) {
+			document.getElementById('dRole').innerText = job.roleObject;
+			document.getElementById('dCompany').innerText = job.companyObject;
+			document.getElementById('dLocation').innerText = job.locationObject || "Work from Home";
+			document.getElementById('dDuration').innerText = job.durationObject;
+			document.getElementById('dStipend').innerText = job.stipendObject;
+			document.getElementById('dCategory').innerText = job.categoryObject;
+			document.getElementById('dDesc').innerText = job.descObject || "No description provided.";
+			document.getElementById('dOpenings').innerText = job.openingsObject || "1";
+
+			// map() ka use karke Skills ke badges banayein
+			if (job.skillsObject) {
+				let skillsList = job.skillsObject.split(',');
+				document.getElementById('dSkills').innerHTML = skillsList.map(skill => 
+					`<span class="skill-badge">${skill.trim()}</span>`
+				).join('');
+			}
+
+			// map() ka use karke Perks ke badges banayein
+			if (job.perksObject) {
+				let perksList = job.perksObject.split(',');
+				document.getElementById('dPerks').innerHTML = perksList.map(perk => 
+					`<span class="skill-badge">${perk.trim()}</span>`
+				).join('');
+			}
+
+			// Apply Now button dabane par apply.html par bhej dein
+			document.getElementById('dApplyBtn').onclick = function() {
+				let selectedJob = { company: job.companyObject, role: job.roleObject };
+				localStorage.setItem('selectedInternship', JSON.stringify(selectedJob));
+				window.location.href = "apply.html";
+			};
+		}
+	</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Apply for Job</title>
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			}
+
+			body {
+				background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+				min-height: 100vh;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding: 20px;
+			}
+
+			.wrapper {
+				width: 100%;
+				max-width: 450px;
+			}
+
+			.card {
+				background-color: #ffffff;
+				padding: 35px 30px;
+				border-radius: 12px;
+				box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+				display: flex;
+				flex-direction: column;
+			}
+
+			.card h3 {
+				text-align: center;
+				color: #102a43;
+				font-size: 24px;
+				margin-bottom: 24px;
+				font-weight: 700;
+			}
+
+			.label-card {
+				font-size: 14px;
+				font-weight: 600;
+				color: #334e68;
+				margin-bottom: 6px;
+				margin-top: 12px;
+			}
+
+			input,
+			.selection {
+				width: 100%;
+				padding: 12px 14px;
+				border: 1.5px solid #bcccdc;
+				border-radius: 8px;
+				font-size: 14px;
+				color: #102a43;
+				background-color: #f8fafc;
+				transition: all 0.25s ease;
+			}
+
+			input:hover,
+			.selection:hover {
+				border-color: #627d98;
+			}
+
+			input:focus,
+			.selection:focus {
+				outline: none;
+				border-color: #2563eb;
+				background-color: #ffffff;
+				box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+			}
+
+			.btn {
+				margin-top: 24px;
+				padding: 13px;
+				background-color: #2563eb;
+				color: #ffffff;
+				border: none;
+				border-radius: 8px;
+				font-size: 16px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: background-color 0.25s ease, transform 0.1s ease;
+			}
+
+			.btn:hover {
+				background-color: #1d4ed8;
+			}
+
+			.btn:active {
+				transform: scale(0.98);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrapper">
+			<div class="card">
+				<h3>Apply for Job</h3>
+
+				<label class="label-card" for="name">Name</label>
+				<input
+					type="text"
+					placeholder="Enter your Full Name"
+					id="name"
+					required
+				/>
+
+				<label class="label-card" for="email">Email Address</label>
+				<input
+					type="email"
+					placeholder="Enter your Email Address"
+					id="email"
+					required
+				/>
+
+				<label class="label-card" for="qualification">Qualification</label>
+				<select id="qualification" class="selection" required>
+					<option value="" disabled selected>Select Qualification</option>
+					<option value="BTech">BTech</option>
+					<option value="MTech">MTech</option>
+					<option value="BSc(cs)">BSc(cs)</option>
+					<option value="MSc(cs)">MSc(cs)</option>
+					<option value="BCA">BCA</option>
+					<option value="MCA">MCA</option>
+				</select>
+
+				<label class="label-card" for="skills">Skills</label>
+				<input
+					type="text"
+					placeholder="Enter your Skills (e.g., HTML, CSS, JS)"
+					id="skills"
+					required
+				/>
+
+				<label class="label-card" for="mobile">Mobile No.</label>
+				<input
+					type="tel"
+					placeholder="Enter your mobile number"
+					id="mobile"
+					required
+				/>
+
+				<button onclick="saveData()" class="btn">
+					Application Submit
+				</button>
+			</div>
+		</div>
+
+		<script>
+			function saveData() {
+				// Retrieve the inputs
+				let name = document.getElementById("name").value.trim();
+				let email = document.getElementById("email").value.trim();
+				let qualification = document.getElementById("qualification").value;
+				let skills = document.getElementById("skills").value.trim();
+				let mobile = document.getElementById("mobile").value.trim();
+
+				// Check if there is any empty input
+				if (
+					name === "" ||
+					email === "" ||
+					qualification === "" ||
+					skills === "" ||
+					mobile === ""
+				) {
+					alert("Please fill all fields");
+					return;
+				}
+
+				// Create an object for the new applicant
+				let newInfo = {
+					nameObject: name,
+					emailObject: email,
+					qualificationObject: qualification,
+					skillsObject: skills,
+					mobileObject: mobile,
+				};
+
+				// Retrieve existing data from localStorage
+				let existingData =
+					JSON.parse(localStorage.getItem("Applicants Data")) || [];
+
+				// Add the new data to the list
+				existingData.push(newInfo);
+
+				// Save the updated list back to localStorage
+				localStorage.setItem(
+					"Applicants Data",
+					JSON.stringify(existingData)
+				);
+
+				alert("Applied Successfully!");
+
+				// Empty the form
+				document.getElementById("name").value = "";
+				document.getElementById("email").value = "";
+				document.getElementById("qualification").value = "";
+				document.getElementById("skills").value = "";
+				document.getElementById("mobile").value = "";
+			}
+		</script>
+	</body>
+</html>
+

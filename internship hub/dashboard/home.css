@@ -1,0 +1,134 @@
+/* body{
+    justify-content: center;
+	display:flex;
+	font-family: Arial, sans-serif;
+	background-color: rgb(243, 249, 252);
+}
+
+.card{
+	width: 300px;
+	box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 8px;
+	padding: 30px;
+	margin-top: 40px;
+	border-radius: 6px;
+	background-color: rgb(207, 241, 248);
+	color:rgb(3, 87, 77);
+}
+
+.card input, .selection{
+	display: block;
+	margin-bottom: 20px;
+	box-sizing: border-box;
+	border-radius: 4px;
+	border-color: rgb(184, 224, 249);
+}
+
+.card input, 
+.card .selection {
+    width:300px;
+	height:30px;
+	margin-top:7px;
+}
+
+.card input:focus{
+	border-color: rgb(59, 156, 235);
+}
+
+.card input, 
+.card .selection {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 4px;
+    margin-bottom: 16px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1f2937;
+    background-color: #f9fafb;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder text ka color */
+
+
+/* .card input, 
+.card .selection {
+    border: 2px solid #94a3b8; 
+}
+
+
+.card input:hover, 
+.card .selection:hover {
+    border-color: #187586; 
+} */
+/* 1. Page ki overall setting */
+body {
+    display: flex;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    background-color: rgb(243, 249, 252);
+    margin: 0;
+}
+
+/* 2. Form ka main box (.card) */
+.card {
+    width: 340px; /* Thoda wide kiya hai taaki inputs comfortable dikhein */
+    padding: 30px;
+    margin-top: 40px;
+    border-radius: 10px;
+    background-color: rgb(207, 241, 248);
+    color: rgb(3, 87, 77);
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 12px;
+}
+
+/* 3. Labels ki styling */
+.label-card {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* 4. Input boxes aur Dropdown ki ek saath styling */
+.card input, 
+.card .selection {
+    display: block;
+    width: 100%;
+    padding: 12px 15px ;
+    margin-bottom: 18px;
+    border: 2px solid #94a3b8; /* Normal border color */
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1f2937;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* 5. Mouse upar le jaane par (Hover) */
+.card input:hover, 
+.card .selection:hover {
+    border-color: #187586; /* Aapka chosen teal hover color */
+}
+
+/* 6. Box ke andar click karne par (Focus) */
+.card input:focus, 
+.card .selection:focus {
+    border-color: rgb(3, 87, 77); /* Card ke text se match karta dark teal */
+    box-shadow: 0 0 0 4px rgba(24, 117, 134, 0.2);
+}
+
+.btn{
+	box-sizing: border-box;
+	padding: 12px 15px;
+	width: 100%;
+	border-radius: 7px;
+	border: 2px solid #94a3b8;
+	outline: none;
+	background-color: rgb(11, 100, 114);
+    color:white;
+	font-size: 17px;
+}

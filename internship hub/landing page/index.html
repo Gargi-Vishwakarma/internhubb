@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>InternHub Portal</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		body {
+			background: #f0f4f8;
+			height: 100vh;
+			overflow: hidden;
+		}
+
+		.wrapper {
+			display: flex;
+			height: 100vh;
+			width: 100%;
+		}
+
+		/* Modern Sidebar Navigation */
+		.wrapper1 {
+			width: 240px;
+			min-width: 240px;
+			height: 100vh;
+			background: #ffffff;
+			border-right: 1px solid #e2e8f0;
+			box-shadow: 4px 0 15px rgba(0, 0, 0, 0.04);
+			padding: 28px 16px;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			z-index: 10;
+		}
+
+		.brand-title {
+			font-size: 20px;
+			font-weight: 700;
+			color: #102a43;
+			padding: 0 14px 20px 14px;
+			margin-bottom: 12px;
+			border-bottom: 1px solid #f1f5f9;
+			border-left: 5px solid #2563eb;
+		}
+
+		.wrapper1 a {
+			display: block;
+			padding: 12px 16px;
+			border-radius: 8px;
+			text-decoration: none;
+			color: #486581;
+			font-size: 15px;
+			font-weight: 600;
+			transition: all 0.2s ease;
+		}
+
+		.wrapper1 a:hover {
+			background-color: #eff6ff;
+			color: #2563eb;
+			transform: translateX(4px);
+		}
+
+		.wrapper1 a.active {
+			background-color: #2563eb;
+			color: #ffffff;
+			box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+		}
+
+		/* Full-Screen Responsive Content Area */
+		.wrapper2 {
+			flex: 1;
+			height: 100vh;
+			background: #f0f4f8;
+		}
+
+		.wrapper2 iframe {
+			width: 100%;
+			height: 100%;
+			border: none;
+			display: block;
+		}
+	</style>
+</head>
+<body>
+	<div class="wrapper">
+		<div class="wrapper1">
+			<div class="brand-title">InternPortal</div>
+			<a href="home.html" target="frame" class="home active" onclick="setActive(this)">Home</a>
+			<a href="login.html" target="frame" class="login" onclick="setActive(this)">Login</a>
+			<a href="registration.html" target="frame" class="registration" onclick="setActive(this)">Registration</a>
+			<a href="viewdetail.html" target="frame" class="viewdetail" onclick="setActive(this)">View Detail</a>
+			<a href="apply.html" target="frame" class="apply" onclick="setActive(this)">Apply</a>
+		</div>
+
+		<div class="wrapper2">
+			<iframe src="home.html" name="frame"></iframe>
+		</div>
+	</div>
+
+	<script>
+		// Jis link par click ho use active (blue highlight) dikhane ke liye
+		function setActive(clickedLink) {
+			let links = document.querySelectorAll('.wrapper1 a');
+			links.forEach(link => link.classList.remove('active'));
+			clickedLink.classList.add('active');
+		}
+	</script>
+</body>
+</html>
+

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>HOME</title>
+		<link rel="stylesheet" href="home.css">
+	</head>
+	<body>
+		<div class="wrapper">
+			<div class="card">
+				<h3>Add New Internship</h3>
+
+				<label class="label-card">Company Name </label>
+				<input type="text" placeholder="Enter your company" id="company" required />
+
+				<label class="label-card">Role</label>
+				<input type="text" placeholder="Enter your title" id="role" required />
+
+				<label class="label-card">Tech Category </label>
+				<select id="category" class="selection" required>
+					<option value="">Select Category</option>
+					<option value="Web Development">Web Development</option>
+					<option value="AI & ML">AI & ML</option>
+					<option value="Data Science">Data Science</option>
+					<option value="App Development">App Development</option>
+					<option value="Cyber Security">Cyber Security</option>
+				</select>
+
+				<label class="label-card">Stipend(per month) </label>
+				<input type="text" placeholder="Enter your stipend amount" id="stipend" required />
+
+				<label class="label-card">Duration </label>
+				<input type="text" placeholder="Enter your duration" id="duration" required />
+
+				<!-- View Details ke liye 2 naye fields -->
+				<label class="label-card">Skills Required </label>
+				<input type="text" placeholder="e.g. HTML, CSS, JavaScript" id="skillsReq" required />
+
+				<label class="label-card">Internship Description / Responsibilities </label>
+				<textarea id="description" rows="3" placeholder="Enter day-to-day responsibilities..." style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;" required></textarea>
+				<br><br>
+
+				<button onclick="saveData()" class="btn">
+					Publish Internship
+				</button>
+			</div>
+		</div>
+
+		<script>
+		function saveData(){
+			//to retrieve the inputs  
+			let company = document.getElementById('company').value;
+			let role = document.getElementById('role').value;
+			let category = document.getElementById('category').value;
+			let stipend = document.getElementById('stipend').value;
+			let duration = document.getElementById('duration').value;
+			let skillsReq = document.getElementById('skillsReq').value;
+			let description = document.getElementById('description').value;
+
+			//to check is there any empty input
+			if(company=="" || role=="" || category=="" || stipend=="" || duration=="" || skillsReq=="" || description==""){
+				alert("please fill all fields");
+				return;
+			}
+
+			// make an object of new internship (Skills aur Description ke saath)
+			let newInternship = {
+				companyObject : company,
+				roleObject : role,
+				categoryObject : category,
+				stipendObject: stipend,
+				durationObject: duration,
+				skillsObject: skillsReq,
+				descObject: description
+			};
+
+			//we will retrieve the data which are saved by the admin earlier
+			let existingData = JSON.parse(localStorage.getItem('internships')) || [];
+
+			// to add the new data in the list
+			existingData.push(newInternship);
+
+			//to save the new list
+			localStorage.setItem('internships', JSON.stringify(existingData));
+
+			alert("Internship Published Successfully!");
+
+			//empty the form
+			document.getElementById('company').value="";
+			document.getElementById('role').value="";
+			document.getElementById('category').value="";
+			document.getElementById('stipend').value="";
+			document.getElementById('duration').value="";
+			document.getElementById('skillsReq').value="";
+			document.getElementById('description').value="";
+		}
+		</script>
+	</body>
+</html>
+

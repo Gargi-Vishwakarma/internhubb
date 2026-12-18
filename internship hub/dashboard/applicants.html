@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Applicants List</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		body {
+			background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+			min-height: 100vh;
+			padding: 40px 20px;
+			color: #102a43;
+		}
+
+		.wrapper {
+			max-width: 1100px;
+			margin: 0 auto;
+		}
+
+		/* Header Section */
+		.block1 {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: #ffffff;
+			padding: 20px 30px;
+			border-radius: 12px;
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+			margin-bottom: 30px;
+			border-left: 6px solid #2563eb;
+		}
+
+		.block1 h2 {
+			font-size: 24px;
+			font-weight: 700;
+			color: #102a43;
+		}
+
+		.count-badge {
+			background-color: #dbeafe;
+			color: #1e40af;
+			padding: 6px 14px;
+			border-radius: 20px;
+			font-size: 14px;
+			font-weight: 600;
+		}
+
+		/* Grid Layout for Separate Applicant Cards */
+		#container {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+			gap: 24px;
+		}
+
+		/* Individual Applicant Card */
+		.applicant-card {
+			background: #ffffff;
+			border-radius: 12px;
+			padding: 24px;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+			border: 1px solid #e2e8f0;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+		.applicant-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+		}
+
+		.card-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 1px solid #f1f5f9;
+			padding-bottom: 14px;
+			margin-bottom: 16px;
+		}
+
+		.card-header h4 {
+			font-size: 19px;
+			color: #0f172a;
+			font-weight: 700;
+		}
+
+		.qual-badge {
+			background-color: #e0f2fe;
+			color: #0369a1;
+			padding: 4px 10px;
+			border-radius: 6px;
+			font-size: 12px;
+			font-weight: 700;
+		}
+
+		/* Separate Detail Rows */
+		.detail-group {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			margin-bottom: 20px;
+		}
+
+		.detail-row {
+			background-color: #f8fafc;
+			padding: 10px 12px;
+			border-radius: 8px;
+			border: 1px solid #f1f5f9;
+			font-size: 14px;
+			display: flex;
+			flex-direction: column;
+			gap: 3px;
+		}
+
+		.detail-label {
+			font-size: 11px;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			color: #64748b;
+			font-weight: 700;
+		}
+
+		.detail-value {
+			color: #1e293b;
+			font-weight: 500;
+			word-break: break-word;
+		}
+
+		/* Skills Tags */
+		.skills-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			margin-top: 4px;
+		}
+
+		.skill-tag {
+			background-color: #eef2ff;
+			color: #4338ca;
+			padding: 3px 9px;
+			border-radius: 12px;
+			font-size: 12px;
+			font-weight: 600;
+		}
+
+		/* Remove Button */
+		.remove-btn {
+			width: 100%;
+			padding: 11px;
+			background-color: #fee2e2;
+			color: #dc2626;
+			border: 1px solid #fecaca;
+			border-radius: 8px;
+			font-size: 14px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+
+		.remove-btn:hover {
+			background-color: #dc2626;
+			color: #ffffff;
+		}
+
+		/* Empty State */
+		.empty-msg {
+			grid-column: 1 / -1;
+			text-align: center;
+			background: #ffffff;
+			padding: 50px 20px;
+			border-radius: 12px;
+			color: #64748b;
+			font-size: 16px;
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+		}
+	</style>
+</head>
+<body>
+	<div class="wrapper">
+		<div class="block1">
+			<h2>List of the Applicants</h2>
+			<span class="count-badge" id="totalCount">Total: 0</span>
+		</div>
+		<div class="block2">
+			<div id="container"></div>
+		</div>
+	</div>
+
+	<script>
+		let allApplicantsData = JSON.parse(localStorage.getItem('Applicants Data')) || [];
+
+		function displayApplicants(list) {
+			let container = document.getElementById('container');
+			let totalCount = document.getElementById('totalCount');
+			
+			totalCount.innerText = `Total: ${list.length}`;
+			container.innerHTML = "";
+
+			if (list.length === 0) {
+				container.innerHTML = `<div class="empty-msg">No applicants found yet.</div>`;
+				return;
+			}
+
+			let cards = list.map((i, index) => {
+				// Skills ko comma se split karke alag-alag tags me dikhane ke liye
+				let skillsArray = i.skillsObject ? i.skillsObject.split(',') : [];
+				let skillTags = skillsArray.map(skill => 
+					`<span class="skill-tag">${skill.trim()}</span>`
+				).join('');
+
+				return `
+				<div class="applicant-card">
+					<div>
+						<div class="card-header">
+							<h4>${i.nameObject}</h4>
+							<span class="qual-badge">${i.qualificationObject}</span>
+						</div>
+
+						<div class="detail-group">
+							<div class="detail-row">
+								<span class="detail-label">Email Address</span>
+								<span class="detail-value">${i.emailObject}</span>
+							</div>
+
+							<div class="detail-row">
+								<span class="detail-label">Mobile Number</span>
+								<span class="detail-value">${i.mobileObject}</span>
+							</div>
+
+							<div class="detail-row">
+								<span class="detail-label">Skills</span>
+								<div class="skills-list">${skillTags}</div>
+							</div>
+						</div>
+					</div>
+
+					<button class="remove-btn" onclick="deleteApplicant(${index})">Remove Applicant</button>
+				</div>`;
+			}).join('');
+
+			container.innerHTML = cards;
+		}
+
+		function deleteApplicant(index) {
+			allApplicantsData.splice(index, 1);
+			localStorage.setItem('Applicants Data', JSON.stringify(allApplicantsData));
+			displayApplicants(allApplicantsData);
+		}
+
+		displayApplicants(allApplicantsData);
+	</script>
+</body>
+</html>
+
+
+

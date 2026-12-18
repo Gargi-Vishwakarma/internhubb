@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>HOME</title>
+	<link rel="stylesheet" href="home.css">	
+</head>
+<body>
+	<div class="wrapper">
+		<div class="block1">
+			<div></div>
+            <h2>Find your dream internship</h2>
+			<p>Search internships and jobs in your favorite field</p>
+			<input type="text" placeholder="Search role for skills..." id="searchInput">
+			<button type="button" onclick="searchInternships()">Search</button>
+		</div>
+		<div class="block2">
+			<h2 style="padding-left: 50px; padding-top: 20px;"><b> What are you looking for today?</b></h2>
+			<div class="card" id="container"> </div>
+		</div>
+	</div>
+	<script>
+		//to retrieve all the saved data from the local storage and if there is no data then we'll take empty array
+
+		let allIntershipData = JSON.parse(localStorage.getItem('internships')) || []
+
+		//function to display the cards on screen
+
+		function displayInternships(list){
+
+		let container = document.getElementById('container');
+		container.innerHTML="";//if there is any data then remove it
+
+		//if there is no internship saved then show this msg
+
+		if(list.length === 0){
+            container.innerHTML = "<p> No Interships found.</p>"
+			return;
+		}
+
+		//use map() function to convert every object into a new list
+
+		// we can also write in the place of i => () ... function(i)
+
+		let cards = list.map( i => (
+			`<div class = "internship-item">
+				<h4>${i.companyObject}</h4>
+				<p><b>Role: </b>${i.roleObject}</p>
+				<p><b>Category: </b>${i.categoryObject}</p>
+				<p><b>Stipend: </b>${i.stipendObject}</p>
+			    <p><b>Duration: </b>${i.durationObject}</p>
+	            <button class="apply-btn" onclick="applyInternship('${i.companyObject}', '${i.roleObject}')">Apply</button>
+			</div>`
+		)).join('');
+
+		// all data which we retrieve with the help of map and put it all in the 'cards' variable then we have to show it on the page thats why we initialise it to the container.innerhtml
+		container.innerHTML = cards;
+		}
+
+		function applyInternship(company,role){
+			
+			let selectedJob = { company: company, role: role };
+			localStorage.setItem('selectedInternship', JSON.stringify(selectedJob));
+			window.location.href = "apply.html";
+		
+		}
+
+		function searchInternships(){
+
+            // search-tab me jo user ne search kiya hai usko 'search' variable me store kara rahe hain
+
+			let search = document.getElementById('searchInput').value;
+
+			//search button is empty
+
+			if(search==""){
+				displayInternships(allIntershipData);
+				return;
+			}
+            
+            // if there is any search related to role or company then filter out only them
+
+			let filterData = allIntershipData.filter(i=>(
+				i.roleObject === search || i.companyObject === search
+			));
+
+			displayInternships(filterData);
+
+		}
+
+		// the minute we open the page all the internships will be visible
+
+		displayInternships(allIntershipData);
+	</script>
+</body>
+</html>
+
